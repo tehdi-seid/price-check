@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sign in to PriceChecker to compare product prices."
+    />
+    <title>Login | PriceChecker</title>
+    <link rel="stylesheet" href="css/auth.css" />
+    <script src="js/auth.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-layout">
+      <section class="welcome-panel" aria-label="About PriceChecker">
+        <a class="brand" href="login.html"
+          ><span class="brand-mark">P</span> PriceChecker</a
+        >
+        <div class="welcome-copy">
+          <p class="eyebrow">SHOP SMARTER</p>
+          <h1>Find the best price. Make every purchase count.</h1>
+          <p>
+            Compare prices across stores and make confident shopping decisions.
+          </p>
+        </div>
+        <p class="panel-note">Your smarter way to shop.</p>
+      </section>
+
+      <section class="form-panel">
+        <div class="form-card">
+          <div class="mobile-brand">
+            <span class="brand-mark">P</span> PriceChecker
+          </div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Sign in to your account</h2>
+          <p class="subheading">Enter your details to continue.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email address</label>
+              <input
+                id="loginEmail"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+              <small class="error" id="loginEmailError"></small>
+            </div>
+
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <div class="password-wrap">
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-toggle-password="loginPassword"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+              <small class="error" id="loginPasswordError"></small>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label"
+                ><input type="checkbox" name="remember" />
+                <span>Remember me</span></label
+              >
+              <a href="#" class="text-link" data-demo-link>Forgot password?</a>
+            </div>
+
+            <button class="primary-button" type="submit">Sign in</button>
+            <p
+              class="form-message"
+              id="loginMessage"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+
+          <p class="switch-page">
+            Don't have an account?
+            <a class="text-link" href="register.html">Create account</a>
+          </p>
+          <p class="demo-note">
+            Frontend demonstration only. Account authentication will be
+            connected to the backend later.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
