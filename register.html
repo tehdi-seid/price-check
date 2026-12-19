@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create a PriceChecker account." />
+    <title>Create Account | PriceChecker</title>
+    <link rel="stylesheet" href="css/auth.css" />
+    <script src="js/auth.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-layout">
+      <section class="welcome-panel" aria-label="About PriceChecker">
+        <a class="brand" href="login.html"
+          ><span class="brand-mark">P</span> PriceChecker</a
+        >
+        <div class="welcome-copy">
+          <p class="eyebrow">JOIN PRICECHECKER</p>
+          <h1>A smarter shopping experience starts here.</h1>
+          <p>
+            Create an account to keep track of products and compare prices with
+            ease.
+          </p>
+        </div>
+        <p class="panel-note">Compare. Choose. Save.</p>
+      </section>
+
+      <section class="form-panel">
+        <div class="form-card">
+          <div class="mobile-brand">
+            <span class="brand-mark">P</span> PriceChecker
+          </div>
+          <p class="eyebrow">GET STARTED</p>
+          <h2>Create your account</h2>
+          <p class="subheading">Fill in the information below to register.</p>
+
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="fullName">Full name</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+              />
+              <small class="error" id="fullNameError"></small>
+            </div>
+
+            <div class="field">
+              <label for="registerEmail">Email address</label>
+              <input
+                id="registerEmail"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+              <small class="error" id="registerEmailError"></small>
+            </div>
+
+            <div class="field">
+              <label for="username">Username</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="Choose a username"
+                autocomplete="username"
+                required
+              />
+              <small class="error" id="usernameError"></small>
+            </div>
+
+            <div class="field">
+              <label for="registerPassword">Password</label>
+              <div class="password-wrap">
+                <input
+                  id="registerPassword"
+                  name="password"
+                  type="password"
+                  placeholder="At least 8 characters"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-toggle-password="registerPassword"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+              <small class="hint"
+                >Use at least 8 characters, including a number.</small
+              >
+              <small class="error" id="registerPasswordError"></small>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm password</label>
+              <div class="password-wrap">
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  placeholder="Enter your password again"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  data-toggle-password="confirmPassword"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+              <small class="error" id="confirmPasswordError"></small>
+            </div>
+
+            <label class="checkbox-label terms">
+              <input id="terms" type="checkbox" required />
+              <span>I agree to the terms and conditions.</span>
+            </label>
+            <small class="error" id="termsError"></small>
+
+            <button class="primary-button" type="submit">Create account</button>
+            <p
+              class="form-message"
+              id="registerMessage"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+
+          <p class="switch-page">
+            Already have an account?
+            <a class="text-link" href="login.html">Sign in</a>
+          </p>
+          <p class="demo-note">
+            Frontend demonstration only. Registration data is not saved or sent
+            to a server.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
