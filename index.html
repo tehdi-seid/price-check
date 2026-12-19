@@ -8,9 +8,40 @@
       content="Browse product categories and compare sample prices on PriceChecker."
     />
     <title>PriceChecker | Categories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script defer src="js/products.js"></script>
+    <script defer src="js/navigation.js"></script>
+    <script defer src="js/main.js"></script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/ebba_frontend/src/main.jsx"></script>
+  <body data-page="categories">
+    <main class="categories-page">
+      <div class="categories-page__inner">
+        <header class="categories-heading">
+          <h1>Find the Best Price Before You Buy.</h1>
+          <p class="categories-heading__description">
+            Explore the things you love and compare prices across popular picks.
+          </p>
+        </header>
+        <section aria-labelledby="product-categories-heading">
+          <h2 class="visually-hidden" id="product-categories-heading">Product categories</h2>
+          <div class="categories-grid" id="categories-grid"></div>
+        </section>
+      </div>
+    </main>
+    <noscript>
+      <p class="noscript-message">Enable JavaScript to browse product categories.</p>
+    </noscript>
   </body>
 </html>
