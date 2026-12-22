@@ -3,72 +3,229 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Browse sample prices for products in this PriceChecker category."
-    />
-    <title>PriceChecker | Products</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/responsive.css" />
-    <script defer src="../js/products.js"></script>
-    <script defer src="../js/navigation.js"></script>
-    <script defer src="../js/main.js"></script>
+    <title>Products | Price Checker</title>
+    <link rel="stylesheet" href="../css/main.css" />
   </head>
   <body data-page="products">
-    <main class="categories-page">
-      <div class="categories-page__inner">
-        <a class="categories-back" href="../index.html">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          Back to Categories
-        </a>
-        <header class="categories-heading categories-heading--detail">
-          <p class="categories-eyebrow">Explore category</p>
-          <h1 id="category-name">Products</h1>
-          <p class="categories-heading__description" id="category-description"></p>
-        </header>
-        <form class="product-controls" id="product-controls" role="search">
-          <label class="product-search">
-            <span class="visually-hidden">Search products</span>
-            <input
-              id="product-search"
-              name="search"
-              type="search"
-              placeholder="Search products"
-              autocomplete="off"
-            />
-          </label>
-          <label class="product-sort">
-            <span class="visually-hidden">Sort products by price</span>
-            <select id="product-sort" name="sort">
-              <option value="featured">Featured</option>
-              <option value="low-to-high">Price: Low to High</option>
-              <option value="high-to-low">Price: High to Low</option>
-            </select>
-          </label>
-          <button class="product-search__button" type="submit">Search</button>
-        </form>
-        <p class="products-status" id="products-status" aria-live="polite"></p>
-        <section aria-labelledby="category-name">
-          <div class="products-grid" id="products-grid"></div>
-        </section>
-        <p class="products-empty" id="products-empty" hidden>
-          No products match your search. Try another search.
-        </p>
-      </div>
+    <main class="page-main">
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a> / Products
+          </div>
+          <span class="eyebrow">COMPARE. SAVE. SHOP SMARTER.</span>
+          <h1 id="pageTitle">Explore Products</h1>
+          <p id="pageSubtitle">
+            Find the products you need and compare prices from different shops.
+          </p>
+          <div style="margin-top: 22px">
+            <form class="search-bar" id="searchForm">
+              <span aria-hidden="true" style="font-size: 22px; color: #8090a7"
+                >⌕</span
+              >
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search for a product..."
+                aria-label="Search products"
+              />
+              <button class="btn" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container catalog-layout">
+          <aside class="filters-panel">
+            <div class="filter-head">
+              <h2>Filters</h2>
+              <button
+                class="link-btn"
+                id="clearFilters"
+                style="color: var(--blue)"
+              >
+                Clear all
+              </button>
+            </div>
+            <div class="filter-group">
+              <h3>Category</h3>
+              <div id="categoryFilters"></div>
+            </div>
+            <div class="filter-group">
+              <h3>Price Range (ETB)</h3>
+              <div class="price-inputs">
+                <input
+                  type="number"
+                  id="minPrice"
+                  placeholder="Min"
+                  min="0"
+                /><span>-</span
+                ><input type="number" id="maxPrice" placeholder="Max" min="0" />
+              </div>
+              <button
+                class="btn btn-sm btn-outline"
+                id="applyPrice"
+                style="margin-top: 10px; width: 100%"
+              >
+                Apply
+              </button>
+            </div>
+            <div class="filter-group">
+              <h3>Shop</h3>
+              <select id="shopFilter">
+                <option value="">All Shops</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <h3>Deals</h3>
+              <label
+                ><input type="checkbox" id="dealOnly" /> Best deals only</label
+              >
+            </div>
+          </aside>
+          <div>
+            <div class="toolbar">
+              <p id="resultsText">Showing products</p>
+              <label class="sort-control"
+                >Sort by
+                <select id="sortSelect">
+                  <option value="featured">Featured</option>
+                  <option value="low">Price: Low to High</option>
+                  <option value="high">Price: High to Low</option>
+                  <option value="name">Name</option>
+                  <option value="rating">Top Rated</option>
+                </select>
+              </label>
+            </div>
+            <div
+              class="product-grid"
+              id="productGrid"
+              style="grid-template-columns: repeat(3, minmax(0, 1fr))"
+            ></div>
+            <div class="empty-state" id="emptyState" style="display: none">
+              <div class="empty-icon">🔎</div>
+              <h3>No products found</h3>
+              <p>Try changing your search or filters.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
-    <noscript>
-      <p class="noscript-message">Enable JavaScript to browse products.</p>
-    </noscript>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+      App.mountChrome("products");
+      const { STORE, getQuery, productCard, bindFavButtons } = App;
+      const searchInput = document.getElementById("searchInput");
+      const sortSelect = document.getElementById("sortSelect");
+      const shopFilter = document.getElementById("shopFilter");
+      const minPrice = document.getElementById("minPrice");
+      const maxPrice = document.getElementById("maxPrice");
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+      const resultsText = document.getElementById("resultsText");
+      const categoryFilters = document.getElementById("categoryFilters");
+      const dealOnly = document.getElementById("dealOnly");
+
+      // init filters
+      categoryFilters.innerHTML = STORE.categories
+        .map(
+          (c) =>
+            `<label><input type="checkbox" name="category" value="${c.id}"> ${c.name}</label>`,
+        )
+        .join("");
+      STORE.shops.forEach((s) => {
+        const o = document.createElement("option");
+        o.value = s.name;
+        o.textContent = s.name;
+        shopFilter.appendChild(o);
+      });
+
+      // from URL
+      const q = getQuery("q") || "";
+      const cat = getQuery("category") || "";
+      const shopQ = getQuery("shop") || "";
+      if (q) searchInput.value = q;
+      if (shopQ) shopFilter.value = shopQ;
+      if (cat) {
+        const cb = categoryFilters.querySelector(
+          `input[value="${CSS.escape(cat)}"]`,
+        );
+        if (cb) cb.checked = true;
+        const c = App.getCategory(cat);
+        if (c) {
+          document.getElementById("pageTitle").textContent = c.name;
+          document.getElementById("pageSubtitle").textContent =
+            c.description + " Compare sample prices from different shops.";
+        }
+      }
+
+      function render() {
+        const term = searchInput.value.trim().toLowerCase();
+        const selected = Array.from(
+          categoryFilters.querySelectorAll('input[name="category"]:checked'),
+        ).map((x) => x.value);
+        const min = minPrice.value === "" ? 0 : Number(minPrice.value);
+        const max = maxPrice.value === "" ? Infinity : Number(maxPrice.value);
+        let list = STORE.products.filter((p) => {
+          const hay = (
+            p.name +
+            " " +
+            p.category +
+            " " +
+            p.shop +
+            " " +
+            (App.getCategory(p.category)?.name || "")
+          ).toLowerCase();
+          return (
+            (!term || hay.includes(term)) &&
+            (selected.length === 0 || selected.includes(p.category)) &&
+            (!shopFilter.value || p.shop === shopFilter.value) &&
+            p.lowestPrice >= min &&
+            p.lowestPrice <= max &&
+            (!dealOnly.checked || p.deal)
+          );
+        });
+        if (sortSelect.value === "low")
+          list.sort((a, b) => a.lowestPrice - b.lowestPrice);
+        if (sortSelect.value === "high")
+          list.sort((a, b) => b.lowestPrice - a.lowestPrice);
+        if (sortSelect.value === "name")
+          list.sort((a, b) => a.name.localeCompare(b.name));
+        if (sortSelect.value === "rating")
+          list.sort((a, b) => b.rating - a.rating);
+        grid.innerHTML = list.map((p) => productCard(p)).join("");
+        empty.style.display = list.length ? "none" : "block";
+        resultsText.textContent = `Showing ${list.length} of ${STORE.products.length} products`;
+        bindFavButtons(grid);
+      }
+
+      document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        render();
+      });
+      searchInput.addEventListener("input", render);
+      sortSelect.addEventListener("change", render);
+      shopFilter.addEventListener("change", render);
+      categoryFilters.addEventListener("change", render);
+      dealOnly.addEventListener("change", render);
+      document.getElementById("applyPrice").addEventListener("click", render);
+      document.getElementById("clearFilters").addEventListener("click", () => {
+        searchInput.value = "";
+        minPrice.value = "";
+        maxPrice.value = "";
+        shopFilter.value = "";
+        sortSelect.value = "featured";
+        dealOnly.checked = false;
+        categoryFilters
+          .querySelectorAll("input")
+          .forEach((i) => (i.checked = false));
+        document.getElementById("pageTitle").textContent = "Explore Products";
+        document.getElementById("pageSubtitle").textContent =
+          "Find the products you need and compare prices from different shops.";
+        render();
+      });
+      render();
+    </script>
   </body>
 </html>
