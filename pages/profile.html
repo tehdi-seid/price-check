@@ -1,0 +1,170 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Price Checker</title>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body data-page="profile">
+    <main class="page-main">
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html">Home</a> / Profile
+          </div>
+          <span class="eyebrow">USER PROFILE</span>
+          <h1>Your profile</h1>
+          <p>Manage your account details and preferences.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container dash-layout">
+          <aside class="dash-side">
+            <div class="dash-user">
+              <div class="dash-avatar" id="sideAvatar">U</div>
+              <div>
+                <strong id="sideName">User</strong
+                ><span id="sideEmail">user@example.com</span>
+              </div>
+            </div>
+            <nav class="dash-nav">
+              <a href="dashboard.html">📊 Dashboard</a>
+              <a class="active" href="profile.html">👤 Profile</a>
+              <a href="favorites.html">♡ Wishlist</a>
+              <a href="notifications.html">🔔 Notifications</a>
+              <a href="compare.html">⚖️ Compare Prices</a>
+              <a href="#" id="sideLogout">↪ Logout</a>
+            </nav>
+          </aside>
+          <div>
+            <div class="form-card" style="max-width: none">
+              <h2 style="margin: 0 0 6px; font-size: 24px">
+                Profile information
+              </h2>
+              <p class="muted" style="margin: 0 0 22px">
+                Update your personal details. This demo saves locally in your
+                browser.
+              </p>
+              <form id="profileForm">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="pName">Full name</label
+                    ><input id="pName" type="text" required />
+                  </div>
+                  <div class="field">
+                    <label for="pUsername">Username</label
+                    ><input id="pUsername" type="text" placeholder="username" />
+                  </div>
+                  <div class="field">
+                    <label for="pEmail">Email address</label
+                    ><input id="pEmail" type="email" required />
+                  </div>
+                  <div class="field">
+                    <label for="pPhone">Phone number</label
+                    ><input id="pPhone" type="tel" placeholder="+251 ..." />
+                  </div>
+                  <div class="field">
+                    <label for="pLocation">Location</label
+                    ><input id="pLocation" type="text" placeholder="City" />
+                  </div>
+                  <div class="field">
+                    <label for="pRole">Account type</label>
+                    <select id="pRole">
+                      <option value="user">User</option>
+                      <option value="admin">Admin (demo)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pBio">About</label
+                  ><textarea
+                    id="pBio"
+                    rows="4"
+                    style="
+                      min-height: 100px;
+                      resize: vertical;
+                      padding: 12px 14px;
+                    "
+                    placeholder="Tell us what you like to shop for..."
+                  ></textarea>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    gap: 12px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                  "
+                >
+                  <button class="btn" type="submit">Save Changes</button>
+                  <button class="btn btn-outline" type="button" id="resetDemo">
+                    Reset Demo Data
+                  </button>
+                  <span id="profileMsg" class="msg"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+      App.mountChrome("profile");
+      const user = App.Auth.require();
+      if (user) {
+        const fill = () => {
+          const u = App.Auth.get() || {};
+          const initial = (u.name || "U").trim().charAt(0).toUpperCase();
+          document.getElementById("sideAvatar").textContent = initial;
+          document.getElementById("sideName").textContent = u.name || "User";
+          document.getElementById("sideEmail").textContent = u.email || "";
+          document.getElementById("pName").value = u.name || "";
+          document.getElementById("pUsername").value = u.username || "";
+          document.getElementById("pEmail").value = u.email || "";
+          document.getElementById("pPhone").value = u.phone || "";
+          document.getElementById("pLocation").value = u.location || "";
+          document.getElementById("pRole").value = u.role || "user";
+          document.getElementById("pBio").value = u.bio || "";
+        };
+        fill();
+        document
+          .getElementById("profileForm")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const next = {
+              ...App.Auth.get(),
+              name: document.getElementById("pName").value.trim(),
+              username: document.getElementById("pUsername").value.trim(),
+              email: document.getElementById("pEmail").value.trim(),
+              phone: document.getElementById("pPhone").value.trim(),
+              location: document.getElementById("pLocation").value.trim(),
+              role: document.getElementById("pRole").value,
+              bio: document.getElementById("pBio").value.trim(),
+            };
+            App.Auth.set(next);
+            fill();
+            const msg = document.getElementById("profileMsg");
+            msg.textContent = "Profile saved.";
+            msg.className = "msg success";
+          });
+        document.getElementById("resetDemo").addEventListener("click", () => {
+          if (
+            confirm(
+              "Clear local demo data (session, favorites, notifications)?",
+            )
+          ) {
+            localStorage.clear();
+            location.href = "../login.html";
+          }
+        });
+        document.getElementById("sideLogout").addEventListener("click", (e) => {
+          e.preventDefault();
+          App.Auth.logout();
+        });
+      }
+    </script>
+  </body>
+</html>
